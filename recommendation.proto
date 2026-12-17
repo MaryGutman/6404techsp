@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package recommendation;
+
+service RecommendationService {
+  rpc GetRecommendedRooms (RecommendationRequest) returns (stream RoomItem);
+  rpc GetRecommendedServices (RecommendationRequest) returns (ServicesListResponse);
+}
+
+message RecommendationRequest {
+  int32 guest_id = 1;
+}
+
+message RoomItem {
+  int32 room_id = 1;
+  string room_number = 2;
+  string room_type = 3;
+  string reason = 4;
+}
+
+message ServicesListResponse {
+  repeated ServiceItem services = 1;
+}
+
+message ServiceItem {
+  int32 service_id = 1;
+  string service_name = 2;
+  double price = 3;
+  string reason = 4;
+}

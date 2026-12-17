@@ -1,0 +1,5 @@
+FROM hotel-python-base:local
+
+COPY requirements-notification.txt .
+RUN pip install --no-cache-dir -r requirements-notification.txt
+COPY notification_service2.py message_broker.py .

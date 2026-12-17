@@ -1,0 +1,5 @@
+FROM hotel-python-base:local
+
+COPY requirements-grpc.txt .
+RUN pip install --no-cache-dir -r requirements-grpc.txt
+COPY recommendation_server.py recommendation_pb2.py recommendation_pb2_grpc.py database.py models.py ./

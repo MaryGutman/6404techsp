@@ -1,0 +1,9 @@
+FROM hotel-python-base:local
+
+COPY requirements-api.txt .netstat -ano | findstr :8000
+
+RUN pip install --no-cache-dir -r requirements-api.txt
+COPY api.py crud.py database.py models.py schemas.py security.py seed.py ./
+COPY recommendation_client.py recommendation_pb2.py recommendation_pb2_grpc.py ./
+COPY message_broker.py ./
+COPY routers/ ./routers/
